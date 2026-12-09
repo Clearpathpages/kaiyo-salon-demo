@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keep noindex until the owner approves launch. publish.sh refuses to publish without it. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Kaiyo Salon &amp; Spa | Sample spa website by ClearpathUI</title>
+<meta name="description" content="Design concept for review. Not the official website.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* Colors from the current site: sage buttons, cream page, near-black ink. */
+:root{
+  --brand:#56735a;        /* sage: buttons, links */
+  --brand-deep:#26352b;   /* forest: dark sections, footer, h1 */
+  --tint:#efe9df;         /* sand panels */
+  --paper:#faf7f2;        /* page */
+  --ink:#1f1d1a;
+  --muted:#5f5a52;
+  --line:#e2dbcf;
+  --accent:#8a5a35;       /* clay: labels, prices */
+  --accent-soft:#f3e6d8;
+  --accent-ink:#6b4426;
+  --accent-light:#e3c4a2; /* labels on dark */
+  --on-dark:#d7dcd3;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",system-ui,sans-serif;
+  --gutter:clamp(16px,5vw,64px); --section:clamp(64px,9vw,120px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,64px)}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
+section{padding-block:var(--section)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--brand);color:#fff;font:500 16px var(--sans);letter-spacing:.02em;text-decoration:none;border:1.5px solid var(--brand);cursor:pointer;transition:background .18s,color .18s,border-color .18s;text-align:center}
+.btn:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.light{background:#fff;color:var(--brand-deep);border-color:#fff}
+.btn.light:hover{background:var(--tint);border-color:var(--tint)}
+.btn.outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.outline-light:hover{background:rgba(255,255,255,.12)}
+
+.demo-banner{background:#7e2b45;color:#fff;font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
+.demo-banner b{display:inline-block;background:#fff;color:#7e2b45;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+.promo{background:var(--brand-deep);color:#fff;text-align:center;font-size:14px;padding:9px 16px}
+.promo b{color:var(--accent-light);font-weight:600}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo .wordmark{font:500 34px/1 var(--serif);color:var(--brand-deep);letter-spacing:.01em}
+.logo small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-top:5px}
+nav{display:flex;align-items:center;gap:28px}
+nav a:not(.btn){text-decoration:none;font-size:16px}
+nav a:not(.btn):hover{color:var(--brand);text-decoration:underline;text-underline-offset:6px}
+.menu-btn{display:none;flex:none;min-height:44px;padding:0 18px;background:none;border:1.5px solid var(--line);border-radius:999px;font:500 15px var(--sans);color:var(--ink);cursor:pointer}
+
+/* Hero: one full-bleed photo */
+.hero{position:relative;padding:0;min-height:min(760px,calc(100vh - 120px));display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--brand-deep)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,28,22,.82) 0%,rgba(20,28,22,.55) 45%,rgba(20,28,22,.05) 80%),linear-gradient(0deg,rgba(20,28,22,.5),transparent 45%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:clamp(56px,9vw,112px)}
+.hero .eyebrow{color:var(--accent-light)}
+h1{font-size:clamp(52px,7.4vw,104px);font-weight:500;max-width:9.5em}
+h1 em{font-style:italic;color:var(--accent-light)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:#eef0ea;max-width:30em;margin-top:24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+.trust{background:var(--tint);padding-block:26px}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust li{font-size:15px;color:var(--muted);line-height:1.4}
+.trust b{display:block;color:var(--brand-deep);font:600 21px/1.2 var(--serif);margin-bottom:2px}
+
+/* Category cards */
+.head{max-width:740px;margin-bottom:44px}
+.head p:last-child{color:var(--muted);margin-top:16px;font-size:19px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat{all:unset;box-sizing:border-box;position:relative;display:block;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--tint);color:#fff}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.04)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,28,22,.78),rgba(20,28,22,0) 60%)}
+.cat span{position:absolute;left:22px;right:22px;bottom:18px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cat strong{font:500 32px/1 var(--serif)}
+.cat em{font-style:normal;font-size:14px;letter-spacing:.04em;background:rgba(255,255,255,.92);color:var(--brand-deep);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.cat:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Price menu */
+.menu{background:#fff;border-block:1px solid var(--line)}
+.menu-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;position:sticky;top:84px;z-index:5;background:#fff;margin-inline:-2px}
+.tab{all:unset;box-sizing:border-box;flex:none;padding:11px 20px;border-radius:99px;border:1.5px solid var(--line);font:500 15px var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:var(--brand);color:var(--brand)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tab[aria-selected=true]{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.panel{margin-top:20px}
+.panel-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:36px}
+.panel-intro img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;background:var(--tint)}
+.panel-intro h3{font-size:clamp(38px,4.2vw,54px);color:var(--brand-deep)}
+.panel-intro p{color:var(--muted);margin-top:14px;font-size:18px}
+.panel-intro .call{display:inline-block;margin-top:16px;font-weight:500;color:var(--brand);text-underline-offset:4px;padding-block:6px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:6px 24px;padding:22px 0;border-top:1px solid var(--line)}
+.item h4{margin:0;font:600 24px/1.15 var(--serif);color:var(--brand-deep)}
+.item p{grid-column:1/-1;color:var(--muted);font-size:15.5px;line-height:1.55}
+.prices{display:grid;align-content:start;gap:2px;justify-items:end;text-align:right;min-width:8.5em}
+.prices div{display:flex;gap:10px;align-items:baseline;white-space:nowrap}
+.prices span{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.prices b{font:600 22px/1.2 var(--serif);color:var(--accent)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;background:var(--paper)}
+.tier.feature{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+.tier .len{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tier.feature .len{color:var(--accent-light)}
+.tier h4{margin:10px 0 0;font:600 30px/1.1 var(--serif)}
+.tier .amt{font:600 46px/1 var(--serif);margin-top:14px;color:var(--accent)}
+.tier.feature .amt{color:var(--accent-light)}
+.tier .plus{margin-top:18px;font-size:14px;font-weight:600;color:var(--brand)}
+.tier.feature .plus{color:var(--accent-light)}
+.tier ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--muted)}
+.tier.feature ul{color:var(--on-dark)}
+.tier li{margin-bottom:4px}
+.extras{margin-top:36px;background:var(--tint);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.extras h4{margin:0 0 16px;font:600 26px var(--serif);color:var(--brand-deep)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chips div{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:12px 14px;font-size:15px}
+.chips b{font-weight:600;color:var(--accent)}
+.book-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.book-row p{color:var(--muted);font-size:15px;max-width:38em}
+
+/* Philosophy */
+.why{background:var(--brand-deep);color:#fff}
+.why-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.why .eyebrow{color:var(--accent-light)}
+.why-intro{color:var(--on-dark);margin-top:20px;font-size:18px}
+.why-intro+.why-intro{margin-top:14px}
+.why img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-top:36px}
+.points{list-style:none;margin:0;padding:0}
+.points li{padding:24px 0;border-top:1px solid rgba(255,255,255,.2)}
+.points h3{font-size:clamp(28px,2.6vw,34px)}
+.points p{color:var(--on-dark);margin-top:6px;max-width:34em}
+
+/* Shop */
+.shop-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.shop-grid>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;background:var(--tint)}
+.brands{display:grid;gap:18px;margin-top:28px}
+.brand{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+.brand small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.brand h3{font-size:30px;margin-top:6px;color:var(--brand-deep)}
+.brand p{color:var(--muted);margin-top:8px}
+.brand a{display:inline-block;margin-top:10px;padding-block:6px;color:var(--brand);font-weight:500;text-underline-offset:4px}
+
+/* Reviews */
+.reviews{background:var(--tint)}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;border-radius:99px;padding:8px 18px;font-size:15px}
+.rating b{color:var(--accent);letter-spacing:.1em}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+blockquote{margin:0;background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column}
+blockquote p{font:500 22px/1.35 var(--serif);color:var(--brand-deep)}
+blockquote footer{margin-top:auto;padding-top:18px;font-size:14.5px;color:var(--muted)}
+blockquote footer b{color:var(--ink);font-weight:500}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 23px/1.25 var(--serif);color:var(--brand-deep)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 var(--sans);color:var(--accent);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 22px;color:var(--muted);max-width:42em}
+
+/* Visit */
+.visit{background:var(--tint)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.info{margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.info dt{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.info dd{margin:4px 0 0;font-size:18px}
+.info a{display:inline-block;padding-block:6px;text-underline-offset:3px}
+.small{font-size:15px;color:var(--muted);margin-top:22px;max-width:34em}
+form{background:#fff;border-radius:20px;padding:clamp(24px,4vw,44px)}
+form h3{font-size:34px;color:var(--brand-deep);margin-bottom:6px}
+form>p{color:var(--muted);margin-bottom:22px}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:16px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid color-mix(in srgb,var(--muted) 45%,#fff);border-radius:10px;font:400 16px var(--sans);color:var(--ink);background:#fff}
+input:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical}
+.privacy{font-size:14px;color:var(--muted);margin-top:14px}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-size:15px;font-weight:500}
+
+.site-foot{background:var(--brand-deep);color:var(--on-dark);padding-block:44px;font-size:15px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center}
+.foot-row .wordmark{font:500 28px var(--serif);color:#fff}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{color:#fff;text-underline-offset:3px;padding:10px 0}
+.credit{font-size:13px;margin-top:10px;opacity:.8}
+.demo-note{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600;color:#fff}
+
+.mobile-cta{display:none}
+
+@media (max-width:980px){
+  html{scroll-padding-top:76px}
+  .bar{height:70px}
+  .logo .wordmark{font-size:28px}
+  .tabs{top:70px}
+  .menu-btn{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:6px var(--gutter) 16px}
+  nav.open{display:flex}
+  nav a:not(.btn){padding:13px 0;font-size:18px}
+  nav .btn{margin-top:8px}
+  .hero{min-height:620px}
+  .hero::after{background:linear-gradient(0deg,rgba(20,28,22,.9) 0%,rgba(20,28,22,.72) 55%,rgba(20,28,22,.4) 100%)}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .cats{grid-template-columns:1fr 1fr}
+  .panel-intro,.why-grid,.shop-grid,.faq-grid,.visit-grid{grid-template-columns:1fr}
+  .list{grid-template-columns:1fr}
+  .tiers{grid-template-columns:1fr}
+  .chips{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr 1fr}
+  .shop-grid>img{aspect-ratio:16/9}
+  body{padding-bottom:72px}
+  .mobile-cta{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px;background:var(--paper);border-top:1px solid var(--line)}
+  .mobile-cta .btn{padding:0 10px}
+}
+@media (max-width:600px){
+  .cats{grid-template-columns:1fr}
+  .cat{aspect-ratio:16/9}
+  .quotes{grid-template-columns:1fr}
+  .chips{gap:8px}
+  .chips div{padding:10px;font-size:14px}
+  .extras{padding:18px 14px}
+  .info{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+  .trust ul{gap:18px 16px}
+  .item h4{font-size:22px}
+  .prices{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<script>
+/* SAMPLE SITE: Kaiyo Salon & Spa is a FICTIONAL business made by ClearpathUI to show design
+   work. Every name, phone number, address and review is made up. Phone numbers use the
+   555-01xx range reserved for fiction; the email uses example.com. Sample prices. */
+const SITE = {
+  name:       'Kaiyo Salon & Spa',
+  tagline:    'Organic Facials, Head Spa & Hair',
+  phone:      '(954) 555-0181',   // spa
+  hairPhone:  '(954) 555-0182',
+  email:      'hello@example.com',
+  address:    '100 Sample Boulevard, Suite 300',
+  city:       'Fort Lauderdale, FL 33304',
+  hours: [['Monday to Sunday', '10:00 AM to 7:00 PM']],
+  bookingUrl: '#contact',        // sample site: a real build links to the spa's booking system
+  mapsUrl:    '#visit',
+};
+/* Photos: all free Unsplash stock (Unsplash License). */
+const U = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+/* In MENU, card = photo for the category card, img = photo inside the price tab (Unsplash ids). */
+const pic = (id, w) => id.startsWith('img/') ? id : U(id, w);
+</script>
+</head>
+<body>
+<div class="demo-banner" role="note"><b>Demo only</b> Sample website by ClearpathUI. Kaiyo Salon &amp; Spa is a fictional business: names, contact details and reviews are made up, and photos are stock.</div>
+<div class="promo"><b>First-time clients:</b> enjoy 20% off your first visit. Simply mention this offer when booking.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="wordmark">Kaiyo</span><small>Salon &amp; Spa</small></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#menu">Menu &amp; prices</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#shop">Shop</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" data-link="book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1773924093206-9a433a14bb44?w=1600&q=75&auto=format&fit=crop" width="1600" height="1067" alt="Relaxing lounge chairs in a sunlit spa room" fetchpriority="high">
+    <div class="wrap">
+      <p class="eyebrow">Salon &amp; spa &middot; By appointment only</p>
+      <h1>Clean beauty. Organic care. <em>True luxury.</em></h1>
+      <p class="lede">Where organic skincare meets non-toxic hair artistry. A serene sanctuary for your skin and hair.</p>
+      <div class="actions">
+        <a class="btn light" data-link="book">Book an appointment</a>
+        <a class="btn outline-light" href="#menu">See the menu &amp; prices</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="What we use">
+    <div class="wrap"><ul>
+      <li><b>Organic skincare</b>Botanical products in every facial</li>
+      <li><b>Plant-based color</b>Ammonia-free and gentle</li>
+      <li><b>Japanese extraction</b>Gentle, scar-free technique</li>
+      <li><b>Open 7 days</b>10 AM to 7 PM, by appointment</li>
+    </ul></div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we offer</p>
+        <h2>Skin, scalp, hair and body, under one roof.</h2>
+        <p>Premium organic skincare, Japanese head spa, and non-toxic hair artistry. Choose a category to see every service and price.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-top">
+        <div>
+          <p class="eyebrow">Menu &amp; prices</p>
+          <h2>The full menu.</h2>
+        </div>
+        <a class="btn" data-link="book">Book now</a>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Service categories"></div>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel"></div>
+      <div class="book-row">
+        <p>First-time clients enjoy 20% off their first visit: mention the offer when booking. We keep a 24-hour cancellation policy.</p>
+        <a class="btn" data-link="book">Book an appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="philosophy">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Our philosophy</p>
+        <h2>Clean. Organic. Intentional.</h2>
+        <p class="why-intro">At Kaiyo Salon &amp; Spa, we believe beauty should never come at the cost of your health or the environment. We carefully select clean, organic, and results-driven products that respect both your skin and hair.</p>
+        <p class="why-intro">Every visit is designed to leave you feeling restored, radiant, and cared for.</p>
+        <img id="why-img" loading="lazy" src="https://images.unsplash.com/photo-1693578538512-fc66f318c833?w=1200&q=75&auto=format&fit=crop" width="1200" height="800" alt="A calm spa lounge with two armchairs and soft light">
+      </div>
+      <ul class="points">
+        <li><h3>Organic &amp; clean</h3><p>Organic skincare made with fresh fruit, plants, and botanicals. For hair, ammonia-free and plant-based color.</p></li>
+        <li><h3>Japanese extraction</h3><p>Gentle, scar-free technique that protects the skin while thoroughly clearing congestion.</p></li>
+        <li><h3>Non-toxic hair studio</h3><p>A clean-air studio with organic and sustainable hair products.</p></li>
+        <li><h3>Personalized care</h3><p>Every facial and hair service is customized to your unique needs and goals.</p></li>
+        <li><h3>Serene experience</h3><p>By appointment only. A peaceful space designed for true relaxation and renewal.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap shop-grid">
+      <img id="shop-img" loading="lazy" alt="A jar of face cream and a serum bottle on marble with eucalyptus leaves">
+      <div>
+        <p class="eyebrow">Take home the glow</p>
+        <h2>Shop our products.</h2>
+        <p class="small" style="font-size:18px;margin-top:16px">Continue your clean beauty ritual at home with the same professional lines we use in the spa.</p>
+        <div class="brands">
+          <div class="brand"><small>Skincare</small><h3>Organic skincare</h3><p>Fresh fruit, plants, and botanicals for radiant skin. The same products used in our facials.</p><a href="#contact">Ask about skincare &rarr;</a></div>
+          <div class="brand"><small>Hair care</small><h3>Plant-based hair care</h3><p>Clean, ammonia-free systems for healthy, vibrant hair at home.</p><a href="#contact">Ask about hair care &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample reviews written for this demo (fictional business). -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Client love</p>
+      <h2>What our clients say.</h2>
+      <p class="rating"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> Sample reviews written for this demo</p>
+      <div class="quotes">
+        <blockquote><p>&ldquo;Placeholder review: the head spa ritual was the most relaxing ninety minutes of my month. My scalp and hair have never felt better.&rdquo;</p><footer><b>Sample client</b> &middot; Sample review</footer></blockquote>
+        <blockquote><p>&ldquo;Placeholder review: my facial was personalized from start to finish, and my skin was glowing for days.&rdquo;</p><footer><b>Sample client</b> &middot; Sample review</footer></blockquote>
+        <blockquote><p>&ldquo;Placeholder review: a calm, beautiful studio and the best color I&rsquo;ve had in years, with no harsh smell.&rdquo;</p><footer><b>Sample client</b> &middot; Sample review</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">Common questions</p>
+        <h2>Good to know.</h2>
+      </div>
+      <div>
+        <details><summary>Do you offer Japanese head spa?</summary><p>Yes. We offer Japanese-inspired head spa rituals: Express / Refresh (30 min), Detox &amp; Purify (60 min), and the Kaiyo Luxury Head Spa Ritual (90 min). Each includes herbal steam mist therapy, detox shampoo, acupressure scalp massage, and a hydrotherapy halo waterfall rinse.</p></details>
+        <details><summary>What skincare products do you use?</summary><p>We use organic skincare made with fresh fruit, plants, and botanicals. Treatments range from the classic Kaiyo Facial to Hydra Facial, Microcurrent + LED, and the Herbal Anti-Aging Treatment with a berry detox firming peel.</p></details>
+        <details><summary>Is your hair color ammonia-free?</summary><p>Yes. Hair color and treatments use clean, plant-based, ammonia-free systems. We offer root touch-ups, highlights, balayage, AirTouch, platinum services, organic keratin smoothing, and organic botox treatments.</p></details>
+        <details><summary>Do I need an appointment?</summary><p>Yes, we are by appointment only. Book online, or call Spa at (954) 555-0181 or Hair at (954) 555-0182. First-time clients enjoy 20% off when they mention the offer at booking.</p></details>
+        <details><summary>Where are you located and what are your hours?</summary><p>100 Sample Boulevard, Suite 300, Fort Lauderdale, FL 33304 (a made-up address for this sample site). Open Monday to Sunday, 10:00 AM to 7:00 PM, by appointment only.</p></details>
+        <details><summary>Do you offer massage, lash, and men&rsquo;s nail services?</summary><p>Yes. Swedish, Deep Tissue, and Hot Stone massage (60 or 90 min); Lash Lift ($89), Lash Tint and Brow Tint ($25 each); Men&rsquo;s Manicure ($25) and Men&rsquo;s Pedicure ($45), both with botanical hand or foot cream.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2>Your urban sanctuary.</h2>
+        <dl class="info">
+          <div><dt>Address</dt><dd><span data-fill="address"></span><br><span data-fill="city"></span></dd></div>
+          <div><dt>Hours</dt><dd id="hours"></dd></div>
+          <div><dt>Spa services</dt><dd><a data-link="tel" data-fill="phone"></a></dd></div>
+          <div><dt>Hair services</dt><dd><a data-link="hairtel" data-fill="hairPhone"></a></dd></div>
+          <div><dt>Email</dt><dd><a data-link="email" data-fill="email"></a></dd></div>
+          <div><dt>Parking</dt><dd>Free parking</dd></div>
+        </dl>
+        <p class="small">If we are unable to answer, we are with a client. Please leave a voicemail or text, and we will return your message as soon as possible.</p>
+        <div class="actions">
+          <a class="btn" data-link="book">Book now</a>
+        </div>
+      </div>
+      <form id="contact" novalidate>
+        <h3>Ask us anything</h3>
+        <p>Not sure which facial or color service is right for you? Send a question.</p>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <label>How can we help?<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="privacy">This is a design concept. Messages are not sent anywhere.</p>
+        <div class="status" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="wordmark">Kaiyo</span>
+      <div class="foot-links">
+        <a href="#menu">Menu &amp; prices</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="#visit">Visit</a><a href="privacy.html">Privacy</a><a data-link="book">Book</a>
+      </div>
+    </div>
+    <p class="credit">&copy; <span id="year"></span> <span data-fill="name"></span> (fictional business). Photos from Unsplash. Sample site <a href="https://www.clearpathui.com/" target="_blank" rel="noopener">designed by ClearpathUI</a>.</p>
+    <!-- Required on every demo until the owner approves launch. publish.sh checks for this exact text. -->
+    <p class="demo-note">Design concept for review. Not the official website.</p>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn ghost" data-link="tel">Call spa</a>
+  <a class="btn" data-link="book">Book now</a>
+</div>
+
+<script>
+/* Sample prices for this demo.
+   p = [label, price] rows; label '' when there is a single price. */
+const MENU = [
+  { id:'facials', tab:'Facials', from:'$55', img:'1785852790570-0d2858068c70', card:'1570172619644-dfd03ed5d881',
+    alt:'An esthetician gives a client a facial',
+    title:'Spa & skincare', phone:'phone',
+    intro:'Organic facials, advanced treatments, and clean beauty rituals using botanical skincare.',
+    items:[
+      ['Kaiyo Facial','Personalized organic facial with Japanese scar-free extraction, cleansing, steaming, mask, and foot massage.',[['60 min','$115'],['90 min','$145']]],
+      ['Fresh Express Facial','Quick refresh focused on hydration, brightening, or anti-aging. No extractions or foot massage.',[['30 min','$55']]],
+      ['Gentlemen’s Organic Facial','Designed for men. Addresses shaving irritation, blackheads, and age prevention with organic botanicals.',[['60 min','$115']]],
+      ['Gua Sha Facial','Facial massage with Gua Sha to improve circulation, reduce puffiness, and promote relaxation.',[['60 min','$115']]],
+      ['Microcurrent Lifting + LED','Non-invasive lifting and toning with low-level electrical currents and LED light therapy.',[['70 min','$139']]],
+      ['Oxygen Infusion Facial','Vitamins, minerals, and antioxidants infused for hydration, collagen support, and clearer skin.',[['60 min','$125']]],
+      ['Arctic Glow Facial (Vitamin C)','Brightening treatment with Arctic Berry enzyme, Vitamin C, and radiance cream.',[['60 min','$125'],['90 min','$155']]],
+      ['Charcoal & Black Seed Facial','Deep detoxifying dual exfoliation for congested and oily skin. Microdermabrasion available on 90 min.',[['70 min','$135'],['90 min','$155']]],
+      ['Acne Advanced Treatment','Deep cleanse, thorough extractions, salicylic peel, and LED therapy for acne-prone skin.',[['70 min','$135'],['90 min','$155']]],
+      ['Hydra Facial','Medical-grade vortex technology that cleanses, extracts, and hydrates in one treatment.',[['90 min','$149']]],
+      ['Microdermabrasion','Crystal or Diamond options. Targets fine lines, texture, and dullness with no downtime.',[['60 min','$129']]],
+      ['Back & Shoulder Facial','Botanical body scrub, extraction, light neck/back/shoulder massage, botanical mask, and body lotion for firmer, smoother skin.',[['60 min','$105']]],
+      ['Herbal Anti-Aging Treatment','Features a berry detox firming peel. Stimulates oxygenation and circulation so skin looks firmer, fresher, smoother, and healthier for days. Includes LED light therapy and eye treatment.',[['90 min','$139']]],
+    ],
+    extras:{title:'Popular facial add-ons', rows:[['Enzyme Peel','$25'],['Blueberry Detox Peel','$30'],['Oxygen Infusion','$30'],['Eye Treatment','$30'],['Lip Treatment','$20'],['LED Light Therapy','$25'],['Dermaplaning','$35'],['Lash / Brow Tint','$25']]} },
+
+  { id:'headspa', tab:'Head spa', from:'$50', img:'1717160675158-fdd75b8595cf', pos:'50% 40%', card:'1634449571010-02389ed0f9b0',
+    alt:'A client relaxes during a steam scalp and facial treatment',
+    title:'Japanese head spa', phone:'phone',
+    intro:'Japanese-inspired scalp rituals that cleanse, nourish, and deeply relax. Popular core treatments focused on healthy scalp and beautiful hair, by appointment only.',
+    tiers:[
+      ['30 min','Express / Refresh','$50','',['Double detox shampoo','Herbal steam mist therapy','Hydrotherapy halo waterfall rinse','Acupressure scalp massage','Conditioning mask','Rough blow-dry']],
+      ['60 min','Detox & Purify','$100','Everything in Express, plus',['Microscopic scalp analysis','Deep detox for buildup and oily scalp','Purifying treatment','Scalp exfoliation treatment','Deep hair repair mask','Neck, shoulder, and arm massage']],
+      ['90 min','Kaiyo Luxury Head Spa Ritual','$145','Everything in Detox & Purify, plus',['Full Japanese-style experience','Essential oil aromatherapy','Mini hydrating facial (cleanse, exfoliation, face massage, mask)']],
+    ] },
+
+  { id:'hair', tab:'Hair', from:'$45', img:'1580618672591-eb180b1a973f',
+    alt:'A stylist blow-dries a client’s wavy hair with a round brush',
+    title:'Hair artistry', phone:'hairPhone',
+    intro:'Non-toxic, organic, and ammonia-free color systems. Precision cuts and transformative treatments designed to keep your hair healthy and vibrant.',
+    items:[
+      ['Haircut & Style','Precision cuts tailored to length and complexity. Includes wash, deep conditioning, hot towel, and scalp massage.',[['From','$45 – $100']]],
+      ['Root Color Touch-Up','Ammonia-free organic color with 100% gray coverage. Enriched with organic oils.',[['From','$95']]],
+      ['Highlights','Subtle dimension to high-impact bombshell looks with clean, nourishing formulas.',[['Face-framing from','$100'],['Partial from','$140'],['Full from','$190']]],
+      ['Balayage','Soft, sun-kissed, natural-looking color with a seamless grow-out.',[['Partial from','$180'],['Full from','$270']]],
+      ['AirTouch Balayage','Advanced technique using cool air for ultra-soft, dimensional, and natural results.',[['Partial from','$220'],['Full from','$350']]],
+      ['Platinum / Bleach & Tone','Expert lightening with careful toning for radiant blonde results.',[['Roots from','$165'],['Full from','$320']]],
+      ['Organic Keratin Smoothing','Formaldehyde-free, 100% organic. Reduces frizz, adds shine, and lasts 3–5 months.',[['Short','$250'],['Medium','$280'],['Long','$310']]],
+      ['Organic Botox Treatment','Non-straightening organic treatment for intense hydration, softness, and shine while keeping natural texture.',[['Short','$250'],['Medium','$280'],['Long','$310']]],
+      ['Keratin Express Blowout','Lightweight frizz control and shine that lasts up to 3 weeks.',[['Short','$70'],['Medium','$100'],['Long','$130']]],
+    ] },
+
+  { id:'massage', tab:'Massage & body', from:'$105', img:'1600334089648-b0d9d3028eb2',
+    alt:'Smooth black stones placed along a client’s back on a massage table with white orchids',
+    title:'Massage & body', phone:'phone',
+    intro:'Therapeutic and restorative bodywork in a calm, clean environment. Swedish, Deep Tissue, and Hot Stone options tailored to your needs.',
+    items:[
+      ['Swedish Massage','Classic full-body relaxation with long, flowing strokes to ease tension, improve circulation, and promote deep calm.',[['60 min','$105'],['90 min','$130']]],
+      ['Deep Tissue Massage','Focused pressure on deeper layers of muscle to release chronic tension, knots, and tightness. Ideal for stress held in the body.',[['60 min','$115'],['90 min','$140']]],
+      ['Hot Stone Massage','Heated smooth stones combined with massage techniques to melt away tension, warm the muscles, and deliver profound relaxation.',[['60 min','$120'],['90 min','$145']]],
+      ['Rosemary Mint Body Wrap','Full-body detoxifying wrap with exfoliation, mask, massage, and warm wrap for deep nourishment and relaxation. Awakens the senses with rosemary and peppermint.',[['60 min','$105']]],
+    ] },
+
+  { id:'lash', tab:'Lash & brow', from:'$25', img:'1639629509821-c54cdd984227',
+    alt:'Close-up of an eye with long, softly curled natural lashes and a full, groomed brow',
+    title:'Lash lift & tint', phone:'phone',
+    intro:'Enhance your natural lashes and brows with gentle lifting and vegetable-based tinting for a polished, low-maintenance look.',
+    items:[
+      ['Lash Lift','Lifts lashes from the root for a naturally longer, more open-eyed look. Controlled curl that avoids over-curling. Results last approximately 6–10 weeks.',[['','$89']]],
+      ['Lash Tint','Vegetable dye in Black, Blue/Black, or Brown. Deepens lash color for definition that lasts about 3 weeks.',[['','$25']]],
+      ['Brow Tint','Vegetable dye in Black, Blue/Black, or Brown. Softly defines and fills the brows. Color lasts about 3 weeks.',[['','$25']]],
+    ] },
+
+  { id:'nails', tab:'Nails & waxing', from:'$10', img:'1610992015762-45dca7fa3a85', pos:'50% 50%', card:'1632345031435-8727f6897d53',
+    alt:'Soft pink manicured nails on a white blanket',
+    title:'Nails & waxing', phone:'phone',
+    intro:'Clean, precise waxing and luxurious botanical manicures and pedicures.',
+    items:[
+      ['Kaiyo Botanical Manicure','Aqua therapy soak, cuticle care, file, buff, light hand massage with botanical hand cream, and perfect polish.',[['Regular','$30'],['Gel','$40']]],
+      ['Kaiyo Botanical Pedicure','Aqua therapy soak, complete pedicure, foot massage with botanical foot cream, and perfect polish.',[['Regular','$50'],['Gel','$60']]],
+      ['Men’s Manicure','Clean, natural finish for men. Soak, cuticle care, file, buff, and light hand massage with botanical hand cream. No polish unless requested.',[['','$25']]],
+      ['Men’s Pedicure','Thorough foot care for men. Soak, nail trim and file, cuticle care, callus attention, and foot massage with botanical foot cream. Clean natural finish.',[['','$45']]],
+      ['Polish Change','Regular or gel, hands or feet.',[['Regular','$15'],['Gel','$25'],['Gel removal','$10']]],
+      ['Manicure & pedicure extras','Available with the Kaiyo Botanical Manicure and Pedicure.',[['French add-on','$10'],['15-min stress-release massage','$15']]],
+    ],
+    extras:{title:'Waxing', rows:[['Brow Shaping','$20'],['Lip','$10'],['Chin','$10'],['Underarm','$25'],['Hand','$10'],['Feet','$10'],['½ Arm','$30'],['Full Arm','$45'],['½ Leg','$45'],['Full Leg','$75'],['Back','$55+'],['Chest','$45+']]} },
+];
+
+/* ---------- Page wiring ---------- */
+const tel = p => 'tel:' + p.replace(/[^\d+]/g, '');
+const links = { book: SITE.bookingUrl, tel: tel(SITE.phone), hairtel: tel(SITE.hairPhone), email: 'mailto:' + SITE.email, maps: SITE.mapsUrl };
+document.querySelectorAll('[data-fill]').forEach(el => { el.textContent = SITE[el.dataset.fill] || ''; });
+document.querySelectorAll('[data-link]').forEach(el => { el.href = links[el.dataset.link]; });
+document.querySelector('.logo').setAttribute('aria-label', SITE.name + ' home');
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('hours').innerHTML = SITE.hours.map(([d, t]) => `${d}<br>${t}`).join('<br>') + '<br><span style="color:var(--muted);font-size:15px">By appointment only</span>';
+document.getElementById('shop-img').src = U('1785581778868-79100f7fe56c', 900);
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const catsEl = document.getElementById('cats');
+MENU.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'cat'; b.type = 'button';
+  b.innerHTML = `<img loading="lazy" src="${pic(c.card || c.img, 700)}" style="object-position:${c.card ? '50% 50%' : (c.pos || '50% 50%')}" alt=""><span><strong>${c.tab}</strong><em>from ${c.from}</em></span>`;
+  b.setAttribute('aria-label', `${c.tab}, from ${c.from}. Show prices`);
+  b.onclick = () => { select(i); document.getElementById('menu').scrollIntoView({block:'start'}); };
+  catsEl.append(b);
+});
+
+const list = document.querySelector('.tabs'), panel = document.getElementById('panel');
+const tabs = MENU.map((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.type = 'button'; b.role = 'tab'; b.id = 'tab-' + c.id; b.setAttribute('aria-controls', 'panel');
+  b.textContent = c.tab;
+  b.onclick = () => select(i);
+  b.onkeydown = e => {
+    const d = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key];
+    if (d) { e.preventDefault(); const n = (i + d + MENU.length) % MENU.length; select(n); tabs[n].focus(); }
+  };
+  list.append(b); return b;
+});
+const priceRows = p => `<div class="prices">${p.map(([l, v]) => `<div>${l ? `<span>${esc(l)}</span>` : ''}<b>${esc(v)}</b></div>`).join('')}</div>`;
+function select(i) {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+  list.scrollLeft = Math.max(0, tabs[i].offsetLeft - list.offsetLeft - 24); /* keep the pill in view without moving the page */
+  panel.setAttribute('aria-labelledby', tabs[i].id);
+  const c = MENU[i];
+  const phoneKey = c.phone, phoneLabel = phoneKey === 'hairPhone' ? 'Hair inquiries' : 'Spa inquiries';
+  let html = `<div class="panel-intro"><img src="${pic(c.img, 900)}" style="object-position:${c.pos || '50% 50%'}" alt="${esc(c.alt)}"><div><h3>${esc(c.title)}</h3><p>${esc(c.intro)}</p><a class="call" href="${tel(SITE[phoneKey])}">${phoneLabel}: ${SITE[phoneKey]}</a></div></div>`;
+  if (c.items) html += `<ul class="list">${c.items.map(([n, d, p]) => `<li class="item"><h4>${esc(n)}</h4>${priceRows(p)}<p>${esc(d)}</p></li>`).join('')}</ul>`;
+  if (c.tiers) html += `<div class="tiers">${c.tiers.map(([len, n, amt, plus, inc], k) => `<div class="tier${k === 2 ? ' feature' : ''}"><span class="len">${len}</span><h4>${esc(n)}</h4><span class="amt">${amt}</span>${plus ? `<span class="plus">${plus}</span>` : `<span class="plus">Includes</span>`}<ul>${inc.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  if (c.extras) html += `<div class="extras"><h4>${esc(c.extras.title)}</h4><div class="chips">${c.extras.rows.map(([n, v]) => `<div><span>${esc(n)}</span><b>${v}</b></div>`).join('')}</div></div>`;
+  panel.innerHTML = html;
+}
+select(0);
+
+const menu = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+const closeMenu = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); menu.textContent = 'Menu'; };
+menu.onclick = () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+
+const form = document.getElementById('contact'), status = form.querySelector('.status');
+form.onsubmit = e => {
+  e.preventDefault(); status.hidden = false;
+  if (!form.checkValidity()) { status.textContent = 'Please add your name, a valid email, and a message.'; form.querySelector(':invalid').focus(); return; }
+  status.textContent = 'Demo only: this form is not connected, so nothing was sent.';
+};
+</script>
+</body>
+</html>
